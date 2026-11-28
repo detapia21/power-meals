@@ -5,3 +5,6 @@ Que ofrecemos (Galeria de Fotos de platillos)
 Menu (menus de todo el mes): FALTA POR AGREGAR
 Precios, dinamica de entrega
 Informacion de contacto
+
+Se quiere ver la manera de actualizar los  menus mediante una herramienta externa sin necesdidad de cambiar el codigo directamente
+Tambien se quieren aceptar pagos pagos en la pagina, Los pedidos levantados se busca que lleguen al WhatsApp 
