@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import  Navigation  from "./components/Navigation";
-import Footer from "./components/Footer";
+import  Navigation  from "@/components/Navigation";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Power Meals",
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body className="pt-16">
         <Navigation/>
         {children}
