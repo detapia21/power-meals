@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FaWhatsapp, FaInstagram, FaFacebook } from 'react-icons/fa';
+import { NAV_LINKS, EMAIL, INSTAGRAM_URL, FACEBOOK_URL, whatsappLink } from "@/lib/site";
 
 export default function Footer(){
     return(
@@ -29,20 +30,19 @@ export default function Footer(){
                     <div>
                     <h3 className="text-white font-semibold mb-3">Navegación</h3>
                     <ul className="space-y-2">
-                        <li><Link href="#benefits" className="hover:text-brand-green">Beneficios</Link></li>
-                        <li><Link href="#plans" className="hover:text-brand-green">Planes</Link></li>
-                        <li><Link href="#about" className="hover:text-brand-green">Nosotros</Link></li>
-                        <li><Link href="#contact" className="hover:text-brand-green">Contacto</Link></li>
+                        {NAV_LINKS.map((link) => (
+                            <li key={link.href}><Link href={link.href} className="hover:text-brand-green">{link.label}</Link></li>
+                        ))}
                     </ul>
                     </div>
 
                     {/* Contact */}
                     <div>
                     <h3 className="text-white font-semibold mb-3">Contacto</h3>
-                    <p>Email: <a href="mailto:powermeals.mx@hotmail.com" className="hover:text-brand-green">powermeals.mx@hotmail.com</a></p>
+                    <p>Email: <a href={`mailto:${EMAIL}`} className="hover:text-brand-green">{EMAIL}</a></p>
                     <p className="flex justify-start gap-4 mt-2">
                         <a
-                        href="https://wa.me/+526651778000"
+                        href={whatsappLink()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className=" text-green-600 hover:text-green-700"
@@ -51,7 +51,7 @@ export default function Footer(){
                             <span className="mt-2 font-semibold">WhatsApp</span>
                         </a>
                         <a
-                            href="https://instagram.com/_powermeals"
+                            href={INSTAGRAM_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className=" text-pink-500 hover:text-pink-600"
@@ -60,7 +60,7 @@ export default function Footer(){
                             <span className="mt-2 font-semibold">Instagram</span>
                         </a>
                         <a
-                            href="https://facebook.com/powermeals"
+                            href={FACEBOOK_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className=" text-blue-600 hover:text-blue-700"

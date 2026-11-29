@@ -1,6 +1,7 @@
 'use client'
 
 import { FaWhatsapp, FaInstagram, FaFacebook } from 'react-icons/fa';
+import { INSTAGRAM_URL, FACEBOOK_URL, whatsappLink } from "@/lib/site";
 
 export default function Contact(){
     return(
@@ -13,7 +14,7 @@ export default function Contact(){
                 </p>
                 <div className="flex justify-center gap-8">
                     <a
-                        href="https://wa.me/+526651778000"
+                        href={whatsappLink()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex flex-col items-center text-green-600 hover:text-green-700"
@@ -22,7 +23,7 @@ export default function Contact(){
                         <span className="mt-2 font-semibold">WhatsApp</span>
                     </a>
                     <a
-                        href="https://instagram.com/_powermeals"
+                        href={INSTAGRAM_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex flex-col items-center text-pink-500 hover:text-pink-600"
@@ -31,7 +32,7 @@ export default function Contact(){
                         <span className="mt-2 font-semibold">Instagram</span>
                     </a>
                     <a
-                        href="https://facebook.com/powermeals"
+                        href={FACEBOOK_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex flex-col items-center text-blue-600 hover:text-blue-700"

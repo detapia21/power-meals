@@ -1,3 +1,4 @@
+import { whatsappLink } from "@/lib/site";
 
 export default function Plans() {
 
@@ -36,7 +37,7 @@ export default function Plans() {
         </div>
         <div className="mt-12 text-center">
           <a
-            href="https://wa.me/521XXXXXXXXXX?text=Hola!%20Me%20gustaría%20saber%20más%20sobre%20los%20meal%20preps"
+            href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all duration-300"

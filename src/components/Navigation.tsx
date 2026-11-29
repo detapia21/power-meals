@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { NAV_LINKS, whatsappLink } from "@/lib/site";
 
 export default function Navigation(){
     
@@ -27,22 +29,26 @@ export default function Navigation(){
 
                     {/* Desktop menu */}
                     <div className="hidden md:flex space-x-8">
-                        <Link href="#about" className="text-gray-700 hover:text-brand-green">Nosotros</Link>
-                        <Link href="#benefits" className="text-gray-700 hover:text-brand-green">Beneficios</Link>
-                        <Link href="#plans" className="text-gray-700 hover:text-brand-green">Planes</Link>
-                        <Link href="#menu" className="text-gray-700 hover:text-brand-green">Menú</Link>
-                        <Link href="#contact" className="text-gray-700 hover:text-brand-green">Contacto</Link>
-                        <Link href="#services" className="bg-brand-green text-white px-4 py-2 rounded-lg hover:bg-brand-dark transition">
+                        {NAV_LINKS.map((link) => (
+                            <Link key={link.href} href={link.href} className="text-gray-700 hover:text-brand-green">{link.label}</Link>
+                        ))}
+                        <a
+                            href={whatsappLink()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-brand-green text-white px-4 py-2 rounded-lg hover:bg-brand-dark transition"
+                        >
                         Haz tu pedido
-                        </Link>
+                        </a>
                     </div>
                     {/* Mobile button */}
                     <button
-                        className="md:hidden text-gray-700"
-                        aria-label="Abrir menú de navegación"
+                        className="md:hidden text-gray-700 w-11 h-11 flex items-center justify-center"
+                        aria-label={open ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+                        aria-expanded={open}
                         onClick={() => setOpen(!open)}
                     >
-                        ☰
+                        {open ? <X size={28} /> : <Menu size={28} />}
                     </button>
                     </div>
                 </div>
@@ -50,14 +56,26 @@ export default function Navigation(){
                 {/* Mobile menu */}
                 {open && (
                     <div className="md:hidden bg-white shadow-md">
-                    <Link href="#about" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">Nosotros</Link>
-                    <Link href="#benefits" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">Beneficios</Link>
-                    <Link href="#plans" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">Planes</Link>
-                    <Link href="#menu" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">Menú</Link>
-                    <Link href="#contact" className="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contacto</Link>
-                    <Link href="#services" className="block px-4 py-2 bg-brand-green text-white rounded-lg m-2 text-center hover:bg-brand-dark">
+                    {/* Al tocar un enlace se cierra el menú */}
+                    {NAV_LINKS.map((link) => (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setOpen(false)}
+                            className="block px-4 py-3 text-gray-700 hover:bg-gray-100"
+                        >
+                            {link.label}
+                        </Link>
+                    ))}
+                    <a
+                        href={whatsappLink()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpen(false)}
+                        className="block px-4 py-3 bg-brand-green text-white rounded-lg m-2 text-center hover:bg-brand-dark"
+                    >
                         Haz tu pedido
-                    </Link>
+                    </a>
                     </div>
                 )}
             </nav>
