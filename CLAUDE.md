@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Proyecto
 
-Landing page de una sola página para **Power Meals**, un servicio de meal prep saludable en Tecate, B.C. Todo el contenido visible está en español. No hay backend, base de datos ni formularios: los pedidos se hacen por WhatsApp/redes sociales.
+Landing page de una sola página para **Power Meals**, un servicio de meal prep saludable en Tecate, B.C. Todo el contenido visible está en español. No hay backend ni base de datos: los pedidos se hacen por WhatsApp/redes sociales y el contenido editable vive en Google Sheets.
 
 Publicado en **Netlify** (https://powermeals.netlify.app/) — no en Vercel. Cada push a `main` despliega a producción, así que corre lint y build antes de hacer push.
 
@@ -29,7 +29,8 @@ No hay tests configurados.
 - `src/app/page.tsx` es la única página: importa y apila las secciones en orden (Hero → AboutUs → Benefits → Plans → Gallery → Menu → Services → Contact).
 - Las secciones viven en `src/components/sections/<Seccion>.tsx`; `Navigation` y `Footer` en `src/components/`. No crees `page.tsx` para componentes: dentro de `src/app/` cada `page.tsx` se publica como ruta.
 - **Navegación por anclas:** Navigation y Footer enlazan a ids de sección (`#about`, `#benefits`, `#plans`, `#menu`, `#services`, `#contact`). Al agregar/renombrar una sección, actualiza el `id` y los enlaces en ambos componentes (el menú móvil de Navigation duplica la lista del menú de escritorio).
-- **Contenido fijo en el código:** los datos del menú mensual están en la constante `MENU_DATA` de `Menu/page.tsx`; los beneficios en `benefitsData` de `Benefits/page.tsx`. Los enlaces de WhatsApp, Instagram y Facebook están repetidos en `Contact`, `Footer`, `Plans` y `Services` (no hay configuración central), así que cualquier cambio de contacto debe hacerse en todos.
+- **Contenido desde Google Sheets:** el menú, precios, opciones del plan y textos de `Config` se leen de una hoja de Google publicada como CSV (`SHEET_URL` en `src/lib/site.ts`; pestañas Menu=gid 0, Precios=1, Opciones=2, Config=3). `src/lib/content.ts` la lee con `fetch` + `revalidate: 900` y papaparse; si está vacía o falla usa `src/data/fallback.ts`. `Menu` y `Plans` son componentes de servidor async; el selector de semanas está en `MenuWeeks` (cliente).
+- **Datos de contacto centralizados** en `src/lib/site.ts` (WhatsApp, email, redes, `whatsappLink()`, `NAV_LINKS`). Los beneficios siguen fijos en `benefitsData` de `Benefits.tsx`.
 - **Estilos:** utilidades de Tailwind en línea. Los colores de marca se definen en el bloque `@theme` de `src/app/globals.css` (`brand-green`, `brand-light`, `brand-dark` → clases como `bg-brand-green`). Algunos componentes usan directamente `green-600` de Tailwind en lugar de los tokens de marca.
 - **Iconos:** `lucide-react` (Services) y `react-icons/fa` (Contact, Footer).
 - Imágenes en `public/`, renderizadas con `next/image`.
