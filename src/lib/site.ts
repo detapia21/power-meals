@@ -10,9 +10,9 @@ export const INSTAGRAM_URL = "https://instagram.com/_powermeals";
 export const FACEBOOK_URL = "https://www.facebook.com/share/1DZpHeQdhx/";
 
 // Enlace de la hoja de Google con el menú y precios.
-// Se obtiene en la hoja: Archivo → Compartir → Publicar en la web → Publicar, y se pega aquí.
-// Mientras esté vacío se usan los datos de src/data/fallback.ts
-export const SHEET_URL: string = "";
+// La hoja debe estar compartida como "Cualquier persona con el enlace → Lector".
+// Si se deja vacío se usan los datos de src/data/fallback.ts
+export const SHEET_URL: string = "https://docs.google.com/spreadsheets/d/1lMcO8uSl8vJ11G5XbBE9oF-dRuvjPK04kSCNf2Ha2so/edit?usp=sharing";
 
 // Mensaje que aparece escrito al abrir WhatsApp
 export const WHATSAPP_MESSAGE = "¡Hola! Me gustaría saber más sobre los meal preps";

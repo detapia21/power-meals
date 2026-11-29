@@ -16,11 +16,12 @@ const TAB_CONFIG = 3;
 async function readTab(gid: number){
     if(!SHEET_URL) return [];
 
-    // Acepta cualquier enlace de "Publicar en la web" (termine en /pubhtml, /pub?output=csv, etc.)
-    const baseUrl = SHEET_URL.split("/pub")[0] + "/pub";
+    // Saca el id de la hoja del enlace de compartir: .../spreadsheets/d/<id>/edit...
+    const sheetId = SHEET_URL.split("/d/")[1]?.split("/")[0];
+    if(!sheetId) return [];
 
     try{
-        const res = await fetch(`${baseUrl}?gid=${gid}&single=true&output=csv`, { next: { revalidate: 900 } });
+        const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`, { next: { revalidate: 900 } });
         if(!res.ok) return [];
 
         const text = await res.text();
@@ -55,15 +56,22 @@ export async function getMenu(){
     return weeks.length > 0 ? weeks : FALLBACK_MENU;
 }
 
-// Precios: solo filas con nombre y un precio numérico
+// Precios: si el precio es un número se muestra como "$850";
+// si es texto (p. ej. "A cotizar") se muestra tal cual.
 export async function getPrecios(){
     const rows = await readTab(TAB_PRECIOS);
     const prices: typeof FALLBACK_PRECIOS = [];
 
     for(const row of rows){
-        const price = Number((row.precio || "").replace(/[$,\s]/g, "")); // acepta "$1,200"
-        if(!row.plan || !price) continue;
-        prices.push({ plan: row.plan, price: price, description: row.descripcion || "" });
+        if(!row.plan || !row.precio) continue;
+
+        const price = Number(row.precio.replace(/[$,\s]/g, "")); // acepta "$1,200"
+        prices.push({
+            plan: row.plan,
+            price: price || null, // null cuando no es número
+            priceText: price ? `$${price.toLocaleString("es-MX")}` : row.precio,
+            description: row.descripcion || "",
+        });
     }
 
     return prices.length > 0 ? prices : FALLBACK_PRECIOS;

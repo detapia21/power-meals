@@ -38,7 +38,7 @@ export const FALLBACK_MENU = [
 ];
 
 // Sin precios de respaldo: si la hoja no responde, no se muestran precios.
-export const FALLBACK_PRECIOS: { plan: string; price: number; description: string }[] = [];
+export const FALLBACK_PRECIOS: { plan: string; price: number | null; priceText: string; description: string }[] = [];
 
 export const FALLBACK_OPCIONES = [
   {

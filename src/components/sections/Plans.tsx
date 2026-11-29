@@ -39,7 +39,7 @@ export default async function Plans() {
               <div key={index} className="bg-brand-light/40 rounded-2xl p-6 text-center">
                 <h3 className="font-semibold text-lg text-gray-900">{price.plan}</h3>
                 <p className="text-3xl font-bold text-brand-dark my-2">
-                  ${price.price.toLocaleString("es-MX")}
+                  {price.priceText}
                 </p>
                 <p className="text-gray-600 text-sm">{price.description}</p>
               </div>
