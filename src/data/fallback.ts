@@ -37,8 +37,11 @@ export const FALLBACK_MENU = [
   }
 ];
 
-// Sin precios de respaldo: si la hoja no responde, no se muestran precios.
-export const FALLBACK_PRECIOS: { plan: string; price: number | null; priceText: string; description: string }[] = [];
+export const FALLBACK_PRECIOS: { plan: string; price: number | null; priceText: string; description: string }[] = [
+  { plan: "Plan semanal (5 comidas)", price: 850, priceText: "$850", description: "5 comidas completas y balanceadas" },
+  { plan: "Plan personalizado (5 comidas)", price: null, priceText: "A Cotizar", description: "Traenos tu plan nutricional y te lo preparamos" },
+  { plan: "Platillo Individual", price: 175, priceText: "$175", description: "Comidas individuales del plan semanal" },
+];
 
 export const FALLBACK_OPCIONES = [
   {
@@ -50,8 +53,16 @@ export const FALLBACK_OPCIONES = [
       "Pollo 2-3 días: pechuga o pierna.",
     ]
   },
-  { category: "Carbohidratos", portion: "100g. de carbohidratos.", options: [] },
-  { category: "Vegetales", portion: "1 taza de vegetales cocidos.", options: [] },
+  {
+    category: "Carbohidratos",
+    portion: "100g. de carbohidratos.",
+    options: ["Arroz blanco o integral.", "Pasta.", "Papa o camote."]
+  },
+  {
+    category: "Vegetales",
+    portion: "1 taza de vegetales cocidos.",
+    options: ["Brócoli.", "Mezcla de vegetales al vapor.", "Calabacita y zanahoria."]
+  },
 ];
 
 export const FALLBACK_CONFIG: Record<string, string> = {
