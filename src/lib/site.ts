@@ -1,6 +1,9 @@
 // Datos de contacto de Power Meals.
 // Si cambia algún dato, se cambia aquí y se actualiza en todo el sitio.
 
+// Dirección del sitio publicado (cambiar cuando haya dominio propio)
+export const SITE_URL = "https://powermeals.netlify.app";
+
 export const WHATSAPP_NUMBER = "526651778000"; // 52 (México) + número a 10 dígitos
 export const EMAIL = "powermeals.mx@hotmail.com";
 export const INSTAGRAM_URL = "https://instagram.com/_powermeals";
