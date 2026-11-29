@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS, whatsappLink } from "@/lib/site";
+import { NAV_LINKS } from "@/lib/site";
 
 export default function Navigation(){
     
@@ -32,14 +32,12 @@ export default function Navigation(){
                         {NAV_LINKS.map((link) => (
                             <Link key={link.href} href={link.href} className="text-gray-700 hover:text-brand-green">{link.label}</Link>
                         ))}
-                        <a
-                            href={whatsappLink()}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <Link
+                            href="#pedido"
                             className="bg-brand-green text-white px-4 py-2 rounded-lg hover:bg-brand-dark transition"
                         >
                         Haz tu pedido
-                        </a>
+                        </Link>
                     </div>
                     {/* Mobile button */}
                     <button
@@ -67,15 +65,13 @@ export default function Navigation(){
                             {link.label}
                         </Link>
                     ))}
-                    <a
-                        href={whatsappLink()}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <Link
+                        href="#pedido"
                         onClick={() => setOpen(false)}
                         className="block px-4 py-3 bg-brand-green text-white rounded-lg m-2 text-center hover:bg-brand-dark"
                     >
                         Haz tu pedido
-                    </a>
+                    </Link>
                     </div>
                 )}
             </nav>

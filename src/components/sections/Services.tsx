@@ -1,7 +1,6 @@
 'use client'
 
 import {Truck, ShoppingCart, Smartphone, CreditCard, CheckCircle, MapPinCheck, Clock } from 'lucide-react';
-import { whatsappLink } from "@/lib/site";
 
 export default function Services(){
     return(
@@ -80,12 +79,10 @@ export default function Services(){
             </div>
             <div className="mt-12 text-center">
                 <a
-                    href={whatsappLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#pedido"
                     className="inline-block bg-brand-green hover:bg-brand-dark text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all duration-300"
                 >
-                    Ordena por WhatsApp
+                    Haz tu pedido
                 </a>
             </div>
         </div>

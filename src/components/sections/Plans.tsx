@@ -1,4 +1,3 @@
-import { whatsappLink } from "@/lib/site";
 import { getOpciones, getPrecios } from "@/lib/content";
 
 // Las opciones y precios se editan en la hoja de Google (pestañas "Opciones" y "Precios")
@@ -49,12 +48,10 @@ export default async function Plans() {
 
         <div className="mt-12 text-center">
           <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#pedido"
             className="inline-block bg-brand-green hover:bg-brand-dark text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all duration-300"
           >
-            Ordena por WhatsApp
+            Haz tu pedido
           </a>
         </div>
       </div>
