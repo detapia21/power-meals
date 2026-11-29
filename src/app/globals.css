@@ -5,3 +5,15 @@
   --color-brand-light: #bbf7d0;
   --color-brand-dark: #166534;
 }
+
+/* Al navegar a una sección (#menu, #plans...) deja espacio para la barra fija de arriba */
+html{
+  scroll-padding-top: 4rem;
+  scroll-behavior: smooth;
+}
+
+/* Contorno visible al navegar con teclado (Tab) */
+:focus-visible{
+  outline: 3px solid var(--color-brand-dark);
+  outline-offset: 2px;
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CircleCheck } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -14,10 +15,10 @@ export default function Hero() {
                 Te ofrecemos comidas saludables, balanceadas y listas para disfrutar sin complicarte.
                 Si buscas comer mejor y ahorrar tiempo, <b>Power Meals</b> es para ti.<br/>
             </p>
-            <ul>
-                <li>* Listo para comer.</li>
-                <li>* Sabor casero.</li>
-                <li>* Nutrición sin complicaciones.</li>
+            <ul className="mt-4 space-y-2 text-gray-700">
+                <li className="flex items-center gap-2"><CircleCheck className="w-5 h-5 text-brand-green" /> Listo para comer.</li>
+                <li className="flex items-center gap-2"><CircleCheck className="w-5 h-5 text-brand-green" /> Sabor casero.</li>
+                <li className="flex items-center gap-2"><CircleCheck className="w-5 h-5 text-brand-green" /> Nutrición sin complicaciones.</li>
             </ul>
             <div className="mt-8 flex gap-4">
             <Link

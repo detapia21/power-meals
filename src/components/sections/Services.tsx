@@ -17,7 +17,7 @@ export default function Services(){
 
             <div className="grid md:grid-cols-4 gap-8">
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
-                    <ShoppingCart className="w-12 h-12 text-green-600 mb-4" />
+                    <ShoppingCart className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">1. Elige tu plan</h3>
                     <p className="text-gray-600 text-sm">
                         Selecciona entre nuestro menú semanal <b>POWER MEALS</b> o menú personalizado (con plan nutricional).
@@ -25,7 +25,7 @@ export default function Services(){
                 </div>
 
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
-                    <Smartphone className="w-12 h-12 text-green-600 mb-4" />
+                    <Smartphone className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">2. Haz tu pedido</h3>
                     <p className="text-gray-600 text-sm">
                         Contáctanos por DM o WhatsApp antes del viernes a las 12:00pm., que es cuando cerramos pedidos.
@@ -33,7 +33,7 @@ export default function Services(){
                 </div>
 
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
-                    <CreditCard className="w-12 h-12 text-green-600 mb-4" />
+                    <CreditCard className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">3. Realiza tu pago</h3>
                     <p className="text-gray-600 text-sm">
                         Revisamos tu menú contigo y realizas pago para confirmar tu pedido. (transferencia o efectivo).
@@ -41,7 +41,7 @@ export default function Services(){
                 </div>
 
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
-                    <CheckCircle className="w-12 h-12 text-green-600 mb-4" />
+                    <CheckCircle className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">4. ¡Disfruta!</h3>
                     <p className="text-gray-600 text-sm">
                         Recibe tus comidas los días domingos y miércoles. Solo calienta y disfruta sin complicaciones.
@@ -53,7 +53,7 @@ export default function Services(){
             </h3>
             <div className="grid md:grid-cols-3 gap-8">
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
-                    <MapPinCheck className="w-12 h-12 text-green-600 mb-4" />
+                    <MapPinCheck className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">
                         161 Culiacán, Morelos, Tecate, B.C.
                     </h3>
@@ -63,13 +63,13 @@ export default function Services(){
                 </div>
 
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
-                    <Clock className="w-12 h-12 text-green-600 mb-4" />
+                    <Clock className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">
                         Realizamos entregas los días domingos y miércoles. 3:30pm - 5:00pm.
                     </h3>
                 </div>
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
-                    <Truck className="w-12 h-12 text-green-600 mb-4" />
+                    <Truck className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">
                        También ofrecemos servicio a domicilio           
                     </h3>
@@ -83,7 +83,7 @@ export default function Services(){
                     href={whatsappLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all duration-300"
+                    className="inline-block bg-brand-green hover:bg-brand-dark text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all duration-300"
                 >
                     Ordena por WhatsApp
                 </a>

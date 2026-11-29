@@ -40,7 +40,7 @@ export default function Plans() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all duration-300"
+            className="inline-block bg-brand-green hover:bg-brand-dark text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all duration-300"
           >
             Ordena por WhatsApp
           </a>

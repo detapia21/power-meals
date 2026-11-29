@@ -26,7 +26,7 @@ No hay tests configurados.
 
 - **Next.js 16 (App Router) + React 19 + TypeScript estricto + Tailwind CSS v4.** Alias de imports: `@/*` → `src/*`.
 - `src/app/layout.tsx` envuelve todo con `components/Navigation` (barra fija, por eso `body` tiene `pt-16`) y `components/Footer`.
-- `src/app/page.tsx` es la única página: importa y apila las secciones en orden (Hero → AboutUs → Benefits → Plans → Menu → Services → Contact).
+- `src/app/page.tsx` es la única página: importa y apila las secciones en orden (Hero → AboutUs → Benefits → Plans → Gallery → Menu → Services → Contact).
 - Las secciones viven en `src/components/sections/<Seccion>.tsx`; `Navigation` y `Footer` en `src/components/`. No crees `page.tsx` para componentes: dentro de `src/app/` cada `page.tsx` se publica como ruta.
 - **Navegación por anclas:** Navigation y Footer enlazan a ids de sección (`#about`, `#benefits`, `#plans`, `#menu`, `#services`, `#contact`). Al agregar/renombrar una sección, actualiza el `id` y los enlaces en ambos componentes (el menú móvil de Navigation duplica la lista del menú de escritorio).
 - **Contenido fijo en el código:** los datos del menú mensual están en la constante `MENU_DATA` de `Menu/page.tsx`; los beneficios en `benefitsData` de `Benefits/page.tsx`. Los enlaces de WhatsApp, Instagram y Facebook están repetidos en `Contact`, `Footer`, `Plans` y `Services` (no hay configuración central), así que cualquier cambio de contacto debe hacerse en todos.

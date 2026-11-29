@@ -70,7 +70,7 @@ export default function MenuSection() {
               onClick={() => setActiveWeekId(week.id)}
               className={`px-6 py-3 rounded-full text-sm md:text-base font-semibold transition-all duration-300 ${
                 activeWeekId === week.id
-                  ? 'bg-green-600 text-white shadow-lg transform scale-105'
+                  ? 'bg-brand-green text-white shadow-lg transform scale-105'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >

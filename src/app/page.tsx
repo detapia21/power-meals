@@ -5,6 +5,7 @@ import Hero from "@/components/sections/Hero";
 import Benefits from "@/components/sections/Benefits";
 import Plans from "@/components/sections/Plans";
 import Menu from "@/components/sections/Menu";
+import Gallery from "@/components/sections/Gallery";
 import { SITE_URL, WHATSAPP_NUMBER, EMAIL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/site";
 
 // Datos del negocio para Google (aparecen en búsquedas locales).
@@ -42,6 +43,7 @@ export default function Home() {
       <AboutUs/>
       <Benefits/>
       <Plans/>
+      <Gallery/>
       <Menu/>
       <Services/>
       <Contact/>  

@@ -4,22 +4,22 @@ import Image from "next/image";
 const benefitsData = [
   {
     title:"Comodidad Total",
-    image:"/comodidad.png",
+    image:"/comodidad.webp",
     description:"Sin compras ni ingredientes faltantes."
   },
   {
     title:"Ahorra tiempo",
-    image:"/tiempo.png",
+    image:"/tiempo.webp",
     description:"Olvídate de cocinar diario, de la comida ultra procesada y de comer siempre lo mismo."
   },
   {
     title:"A tu medida",
-    image:"/medida.png",
+    image:"/medida.webp",
     description:"Menús adaptados a tus necesidades y gustos."
   },
   {
     title:"Calidad y sabor",
-    image:"/sabor.png",
+    image:"/sabor.webp",
     description:"Comidas variadas con ingredientes frescos y listas para disfrutar."
   },
 ];

@@ -12,6 +12,7 @@ export default function AboutUs(){
                 src="/platillos.jpg"
                 alt="Equipo preparando comida saludable"
                 fill
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover rounded-2xl shadow-lg"
             />
             </div>
