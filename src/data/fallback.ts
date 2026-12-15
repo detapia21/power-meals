@@ -39,7 +39,7 @@ export const FALLBACK_MENU = [
 
 export const FALLBACK_PRECIOS: { plan: string; price: number | null; priceText: string; description: string }[] = [
   { plan: "Plan semanal (5 comidas)", price: 850, priceText: "$850", description: "5 comidas completas y balanceadas" },
-  { plan: "Plan personalizado (5 comidas)", price: null, priceText: "A Cotizar", description: "Traenos tu plan nutricional y te lo preparamos" },
+  { plan: "Plan personalizado (5 comidas)", price: null, priceText: "A Cotizar", description: "Envíanos tu plan por WhatsApp" },
   { plan: "Platillo Individual", price: 175, priceText: "$175", description: "Comidas individuales del plan semanal" },
 ];
 
@@ -48,20 +48,19 @@ export const FALLBACK_OPCIONES = [
     category: "Proteínas",
     portion: "100g. de proteína cocida.",
     options: [
-      "Carne 1-2 días: molida, arrachera, bistec o filete.",
-      "Pescado 1-2 días: tilapia, atún o atún fresco.",
-      "Pollo 2-3 días: pechuga o pierna.",
+      "Tilapia, atún, medallón, salmón o camarón.",
+      "Pechuga de pollo y pierna de pollo.",
     ]
   },
   {
     category: "Carbohidratos",
     portion: "100g. de carbohidratos.",
-    options: ["Arroz blanco o integral.", "Pasta.", "Papa o camote."]
+    options: ["Tostadas, arroz, papa, camote, garbanzo, pasta, quinoa, etc."]
   },
   {
     category: "Vegetales",
     portion: "1 taza de vegetales cocidos.",
-    options: ["Brócoli.", "Mezcla de vegetales al vapor.", "Calabacita y zanahoria."]
+    options: ["Vegetales de temporada."]
   },
 ];
 

@@ -19,7 +19,7 @@ export default function Services(){
                     <ShoppingCart className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">1. Elige tu plan</h3>
                     <p className="text-gray-600 text-sm">
-                        Selecciona entre nuestro menú semanal <b>POWER MEALS</b> o menú personalizado (con plan nutricional).
+                        Selecciona entre nuestro menú semanal <b>POWER MEALS</b> o menú personalizado (con plan nutricional). En el menú personalizado o con modificaciones, te avisamos por mensaje cuando esté listo.
                     </p>
                 </div>
 
@@ -64,7 +64,7 @@ export default function Services(){
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">
                     <Clock className="w-12 h-12 text-brand-green mb-4" />
                     <h3 className="font-semibold text-lg text-gray-900 mb-2">
-                        Realizamos entregas los días domingos y miércoles. 3:30pm - 5:00pm.
+                        Realizamos entregas los días domingos y miércoles. 4:00pm - 6:00pm.
                     </h3>
                 </div>
                 <div className="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center text-center">

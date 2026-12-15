@@ -39,7 +39,7 @@ export default function OrderForm({ prices }: { prices: Prices }){
       "¡Hola! Quiero hacer un pedido:",
       `• Nombre: ${name}`,
       `• Plan: ${plan}`,
-      `• Cantidad: ${quantity}`,
+      `• Personas: ${quantity}`,
       `• Entrega: ${delivery}${isHomeDelivery ? ` (Col. ${colonia})` : ""}`,
     ];
     if(notes) lines.push(`• Notas / alergias: ${notes}`);
@@ -54,7 +54,7 @@ export default function OrderForm({ prices }: { prices: Prices }){
 
       {/* Nombre */}
       <div>
-        <label htmlFor="order-name" className="block font-semibold text-gray-900 mb-2">Nombre</label>
+        <label htmlFor="order-name" className="block font-semibold text-gray-900 mb-2">Nombre y apellido</label>
         <input
           id="order-name"
           type="text"
@@ -85,7 +85,7 @@ export default function OrderForm({ prices }: { prices: Prices }){
           </select>
         </div>
         <div>
-          <label htmlFor="order-quantity" className="block font-semibold text-gray-900 mb-2">Cantidad</label>
+          <label htmlFor="order-quantity" className="block font-semibold text-gray-900 mb-2">Personas</label>
           <input
             id="order-quantity"
             type="number"
@@ -117,7 +117,10 @@ export default function OrderForm({ prices }: { prices: Prices }){
             </label>
           ))}
         </div>
-        <p className="text-sm text-gray-500 mt-1">El plan semanal se entrega en dos partes: 3 comidas el domingo y 2 el miércoles, de 3:30pm a 5:00pm.</p>
+        <p className="text-sm text-gray-500 mt-1">Entregas los domingos y miércoles, de 4:00pm a 6:00pm.</p>
+        {!isHomeDelivery && (
+          <p className="text-sm text-gray-500 mt-1">Punto de entrega: 161 Culiacán, Morelos, Tecate, B.C. (casa de dos pisos amarilla con reja negra, junto a Autopartes Morfín).</p>
+        )}
       </fieldset>
 
       {/* Colonia (solo a domicilio) */}

@@ -17,7 +17,7 @@ export default function Footer(){
                             alt="Meal Prep saludable"
                             width={80}
                             height={80}
-                            className="object-cover rounded-2xl shadow-lg"
+                            className="object-cover rounded-full"
                             priority
                         />
                     <h2 className="text-2xl font-bold text-white">Power Meals</h2>
