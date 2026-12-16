@@ -56,6 +56,39 @@ export async function getMenu(){
     return weeks.length > 0 ? weeks : FALLBACK_MENU;
 }
 
+// Meses como se escriben en la columna "fechas" de la hoja (p. ej. "14 - 18 Dic")
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+// Semana actual: la primera semana cuyo último día (viernes) aún no pasa.
+// Así, el fin de semana ya se muestra el menú de la semana que sigue.
+// Si ninguna coincide (todas ya pasaron), se muestra la última semana de la hoja.
+export async function getCurrentWeek(){
+    const weeks = await getMenu();
+
+    // Fecha de hoy en Tecate (sin hora)
+    const today = new Date(new Date().toLocaleDateString("en-US", { timeZone: "America/Tijuana" }));
+
+    for(const week of weeks){
+        // Toma el último día y el mes: "30 - 04 Dic" → día 4, mes Dic
+        const match = week.dates.match(/(\d{1,2})\s*([a-zA-Zá-ú]{3})[a-zA-Zá-ú]*\s*$/);
+        if(!match) continue;
+
+        const day = Number(match[1]);
+        const month = MONTHS.indexOf(match[2].toLowerCase());
+        if(month === -1) continue;
+
+        const lastDay = new Date(today.getFullYear(), month, day);
+        // Cambio de año: si la fecha quedó muy atrás (p. ej. "Ene" visto en diciembre), es del año siguiente
+        if(today.getTime() - lastDay.getTime() > 180 * 24 * 60 * 60 * 1000){
+            lastDay.setFullYear(lastDay.getFullYear() + 1);
+        }
+
+        if(lastDay >= today) return week;
+    }
+
+    return weeks[weeks.length - 1];
+}
+
 // Precios: si el precio es un número se muestra como "$850";
 // si es texto (p. ej. "A cotizar") se muestra tal cual.
 export async function getPrecios(){

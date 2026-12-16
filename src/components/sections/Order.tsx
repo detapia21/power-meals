@@ -6,6 +6,9 @@ export default async function Order(){
     const prices = await getPrecios();
     const config = await getConfig();
 
+    // Colonias para entrega a domicilio: se escriben en la hoja (pestaña "Config", clave "colonias"), separadas por coma
+    const colonias = (config.colonias || "").split(",").map(c => c.trim()).filter(c => c);
+
     return(
         <>
         <section id="pedido" className="bg-white py-20">
@@ -19,7 +22,7 @@ export default async function Order(){
                 </p>
 
                 {/* Formulario */}
-                <OrderForm prices={prices} />
+                <OrderForm prices={prices} colonias={colonias} />
             </div>
         </section>
         </>

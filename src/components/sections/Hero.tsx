@@ -7,7 +7,7 @@ export default function Hero() {
     <section className="relative bg-gray-50">
        <div className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 items-center gap-10">
         <div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
             <span className="text-brand-green">Power Meals</span> <br />
                 llegó para hacerte la vida más fácil.
             </h1>
@@ -36,13 +36,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="w-full">
+        {/* Logo: en celular aparece antes del texto */}
+        <div className="w-full max-w-sm mx-auto md:max-w-none order-first md:order-none">
           <Image
             src="/logo.jpg"
             alt="Meal Prep saludable"
             width={600}
             height={600}
-            className="w-full h-auto rounded-2xl shadow-lg"
+            className="w-full h-auto rounded-full shadow-lg"
             priority
           />
         </div>

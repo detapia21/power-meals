@@ -13,7 +13,7 @@ type Prices = {
 // Clases que comparten todos los campos
 const inputClass = "w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-800 bg-white";
 
-export default function OrderForm({ prices }: { prices: Prices }){
+export default function OrderForm({ prices, colonias }: { prices: Prices; colonias: string[] }){
   const [plan, setPlan] = useState(prices[0]?.plan || "");
   const [quantity, setQuantity] = useState(1);
   const [delivery, setDelivery] = useState("Recoger en punto de entrega");
@@ -127,14 +127,30 @@ export default function OrderForm({ prices }: { prices: Prices }){
       {isHomeDelivery && (
         <div>
           <label htmlFor="order-colonia" className="block font-semibold text-gray-900 mb-2">Colonia</label>
-          <input
-            id="order-colonia"
-            type="text"
-            required
-            value={colonia}
-            onChange={(e) => setColonia(e.target.value)}
-            className={inputClass}
-          />
+          {/* Si hay colonias en la hoja se elige de la lista; si no, se escribe */}
+          {colonias.length > 0 ? (
+            <select
+              id="order-colonia"
+              required
+              value={colonia}
+              onChange={(e) => setColonia(e.target.value)}
+              className={inputClass}
+            >
+              <option value="" disabled>Elige tu colonia</option>
+              {colonias.map((option) => (
+                <option key={option} value={option}>{option}</option>
+              ))}
+            </select>
+          ) : (
+            <input
+              id="order-colonia"
+              type="text"
+              required
+              value={colonia}
+              onChange={(e) => setColonia(e.target.value)}
+              className={inputClass}
+            />
+          )}
           <p className="text-sm text-gray-500 mt-1">El costo de envío varía según la zona; te lo confirmamos por WhatsApp.</p>
         </div>
       )}
